@@ -360,16 +360,48 @@ button.kn .ar,button.kh .ar,button.kv .ar{color:var(--pine)}.prs button .rp2{opa
 </head>
 <body>
 <style>
-#qs{position:fixed;inset:0;z-index:999;background:#0B2447;overflow:hidden;animation:qsOut .5s ease 2.35s forwards}
-#qs .qn{position:absolute;z-index:0;left:0;right:0;top:calc(48% + 104px);text-align:center;font:600 2rem/1.3 Mitr,Anuphan,sans-serif;color:#fff;text-shadow:0 1px 10px #0B2447,0 0 4px #0B2447}
-#qs .qd{z-index:1;position:absolute;left:calc(50% - 80px);top:calc(48% - 85px);width:160px;transform-origin:50% 70%;will-change:transform,opacity;backface-visibility:hidden;animation:qsDrop 2s .05s both}
-#qs i{position:absolute;left:calc(50% - 60px);bottom:6%;width:120px;height:34px;border:2px solid #98D3F5;border-radius:50%;opacity:0;animation:qsRing .7s ease-out 1.92s}
-#qs i+i{animation-delay:2.07s}
-@keyframes qsDrop{0%{transform:translateY(0) scale(.7);animation-timing-function:cubic-bezier(.37,0,.63,1)}52%{transform:translateY(0) scale(1.03,.99);animation-timing-function:cubic-bezier(.45,0,.55,1)}68%{transform:translateY(10px) scale(.95,1.07);opacity:1;animation-timing-function:cubic-bezier(.55,0,.9,.45)}95%{transform:translateY(40vh) scale(.66,.9);opacity:1;animation-timing-function:ease-out}100%{transform:translateY(43vh) scale(.95,.2);opacity:0}}
-@keyframes qsRing{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(2.6)}}
-@keyframes qsOut{to{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){#qs{animation-delay:.3s}#qs .qd,#qs i{animation:none}}
-</style><div id="qs" aria-hidden="true" onclick="this.remove()"><svg class="qd" viewBox="0 0 200 212" aria-hidden="true"><defs><radialGradient id="qs-g" gradientUnits="userSpaceOnUse" cx="104" cy="150" r="128" fx="110" fy="166"><stop stop-color="#FFFFFF"/><stop offset=".34" stop-color="#E2F5FD"/><stop offset=".68" stop-color="#A9DCF5"/><stop offset="1" stop-color="#74C2EA"/></radialGradient><linearGradient id="qs-t" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".75"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="qs-r" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="qs-b" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.200"/></filter><clipPath id="qs-c"><path d="M100 0C102 38 125 59 149 83C171 105 183 120 183 139A83 73 0 0 1 17 139C17 120 29 105 51 83C75 59 98 38 100 0Z"/></clipPath></defs><path fill="url(#qs-g)" d="M100 0C102 38 125 59 149 83C171 105 183 120 183 139A83 73 0 0 1 17 139C17 120 29 105 51 83C75 59 98 38 100 0Z"/><g clip-path="url(#qs-c)" style="opacity:1"><path fill="url(#qs-t)" d="M100 0C102 38 125 59 149 83C171 105 183 120 183 139A83 73 0 0 1 17 139C17 120 29 105 51 83C75 59 98 38 100 0Z"/><path d="M48 182Q104 224 164 168" fill="none" stroke="url(#qs-r)" stroke-width="7" stroke-linecap="round" filter="url(#qs-b)"/><path d="M34 110C44 92 64 78 80 54C76 78 58 90 44 110C38 118 30 118 34 110Z" fill="#fff" opacity=".85" filter="url(#qs-b)"/></g></svg><b class="qn">Qaleel</b><i></i><i></i></div>
+#qs{position:fixed;inset:0;z-index:999;background:#0B2447;overflow:hidden;animation:qsSafe 0s 9s forwards}
+@keyframes qsSafe{to{visibility:hidden}}
+#qs svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#qs .qn{position:absolute;left:0;right:0;top:calc(46% + 92px);text-align:center;font:600 2rem/1.3 Mitr,Anuphan,sans-serif;color:#fff}
+</style>
+<div id="qs" aria-hidden="true" onclick="this.remove()"><b class="qn">Qaleel</b><svg></svg></div>
+<script>
+(()=>{const box=document.getElementById('qs'),sv=box.querySelector('svg'),W=innerWidth,H=innerHeight,X=W/2,Y=H*.46,F=H*.9;
+sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+sv.innerHTML=`<defs><radialGradient id="qsg" cx=".52" cy=".72" r=".66"><stop stop-color="#fff"/><stop offset=".34" stop-color="#E2F5FD"/><stop offset=".68" stop-color="#A9DCF5"/><stop offset="1" stop-color="#74C2EA"/></radialGradient></defs><g id="qsr" fill="none" stroke="#A9DCF5"><ellipse/><ellipse/><ellipse/></g><path id="qsn" fill="#A9DCF5"/><g id="qsd"><path fill="url(#qsg)"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M-58 -16C-52 -38 -34 -52 -18 -70" stroke-width="9" opacity=".85"/><path d="M-50 34Q2 82 60 26" stroke-width="6" opacity=".7"/></g></g><g id="qsp" fill="url(#qsg)">${'<circle/>'.repeat(8)}</g>`;
+const $=i=>sv.querySelector(i),d=$('#qsd'),body=d.firstChild,neck=$('#qsn'),rings=[...$('#qsr').children],ps=[...$('#qsp').children];
+const cl=v=>v<0?0:v>1?1:v,mix=(a,b,m)=>a+(b-a)*m,sine=v=>.5-Math.cos(Math.PI*cl(v))/2,set=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+/* หยดน้ำในแอป (m=0) → เม็ดกลม (m=1); e = ความยาวคอที่ยืด */
+const A=[0,-139,2,-101,25,-80,49,-56,71,-34,83,-19,83,0],B=[0,-78,21,-78,41,-70,55,-55,70,-41,78,-21,78,0];
+const shape=(m,e)=>{const p=A.map((v,i)=>mix(v,B[i],m));p[1]-=e;const n=1-cl(e/110)*.85;p[2]*=n;p[3]-=e*.7;p[4]*=mix(1,n,.8);p[5]-=e*.3;
+const[a,b,c,f,g,h,i,j,k,l,q,r,s,t]=p,ry=mix(73,78,m);return`M${a} ${b}C${c} ${f} ${g} ${h} ${i} ${j}C${k} ${l} ${q} ${r} ${s} ${t}A${s} ${ry} 0 0 1 ${-s} 0C${-q} ${r} ${-k} ${l} ${-i} ${j}C${-g} ${h} ${-c} ${f} 0 ${b}Z`};
+const T1=1.15,T2=1.65,T3=2.2,END=3.25;
+function draw(t){
+ const grow=sine(t/T1),sag=cl((t-T1)/(T2-T1)),S=mix(.6,.82,grow);
+ let y=Y+22*sag*sag,m=0,e=75*sag*sag*sag,sx=1+.018*Math.sin(t*9)*(1-sag),sy=2-sx;
+ const y0=Y+22,tip=Y-139*S;
+ if(t>T2){const u=t-T2,p=cl(u/(T3-T2));m=sine(u/.22);e=75*(1-cl(u/.12));
+  y=mix(y0,F,.18*p+.82*p*p);const w=.11*Math.exp(-u*5)*Math.cos(u*24);sy=1+w+.1*p*p;sx=1/sy}
+ let s=S*(t>T2?mix(1,.86,cl((t-T2)/.3)):1),o=1;
+ if(t>T3){const u=cl((t-T3)/.1);sx*=1+u*.9;sy*=1-u*.85;o=1-u}
+ body.setAttribute('d',shape(m,e));set(d,{transform:`translate(${X} ${y}) scale(${s*sx} ${s*sy})`,opacity:o});
+ /* หางน้ำที่ค้างข้างบน หดกลับแล้วหาย */
+ const r=cl((t-T2)/.28),len=30*(1-r),wd=5*(1-r);
+ neck.setAttribute('d',t>T2&&r<1?`M${X-wd} ${tip-44}Q${X} ${tip-44+len*.5} ${X} ${tip-44+len}Q${X} ${tip-44+len*.5} ${X+wd} ${tip-44}Z`:'');
+ /* หยดจิ๋วตามหลัง */
+ const u1=t-T2-.07;set(ps[7],u1>0&&u1<.55?{cx:X,cy:tip-12+40*u1+(F-tip)*2.6*u1*u1,r:4.2}:{r:0});
+ /* กระเซ็น */
+ const u=t-T3;
+ for(let i=0;i<7;i++){const k=i-3,v=u>0?u:0,py=F-[140,235,175,265,195,225,130][i]*v+620*v*v;set(ps[i],u>0&&py<F+4?{cx:X+k*46*v*1.6+k*9,cy:py,r:(5.5-Math.abs(k)*.8)*(1-v)}:{r:0})}
+ rings.forEach((q,i)=>{const v=cl((u-i*.13)/.7),ez=1-(1-v)**3;set(q,{cx:X,cy:F+6,rx:14+ez*(150-i*26),ry:4+ez*(34-i*6),'stroke-width':2.4*(1-v),opacity:v>0?1-v:0})});
+ box.style.opacity=1-cl((t-2.8)/(END-2.8));
+}
+box.qsDraw=draw;draw(0);
+const run=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return setTimeout(()=>box.remove(),500);
+ let z;const f=now=>{if(!box.isConnected)return;z??=now;const t=(now-z)/1000;if(t>=END)return box.remove();draw(t);requestAnimationFrame(f)};requestAnimationFrame(f)};
+document.readyState==='complete'?run():addEventListener('load',run,{once:true});})();
+</script>
 <div id="app"></div>
 <nav id="nav" aria-label="เมนูหลัก"></nav>
 <div id="ov"></div><div id="ls"></div><div id="toast" role="status"></div>
