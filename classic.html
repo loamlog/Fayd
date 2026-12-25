@@ -2,6 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
+<script>/* Qaleel เก็บข้อมูลของตัวเอง: คัดลอกความคืบหน้าเดิมมาครั้งเดียว */
+try{if(!localStorage.getItem('qaleel_moved')){Object.keys(localStorage).forEach(k=>{const m=k.match(/^(hafiza|kuru)_(.+)$/);if(!m)return;const n=m[2]==='srs'?'qaleel_srs':(m[1]==='kuru'?'qaleel_c_':'qaleel_')+m[2];if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k))});localStorage.setItem('qaleel_moved','1')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F2F1F8">
 <title>คลังกริยาอาหรับ ٥٠٠ — ตาราง · ประโยค · แฟลชการ์ด · ห้องสอบ</title>
@@ -1983,25 +1985,25 @@ tr.wsel .wt-caret{transform:rotate(90deg)}
 
         function loadColorPrefs() {
             try {
-                const m = localStorage.getItem('kuru_cmode');
+                const m = localStorage.getItem('qaleel_c_cmode');
                 if (m === 'root' || m === 'vowel' || m === 'mono') colorMode = m;
-                else if (localStorage.getItem('kuru_bw') === '1') colorMode = 'mono';
-                const ink = localStorage.getItem('kuru_ink');
+                else if (localStorage.getItem('qaleel_c_bw') === '1') colorMode = 'mono';
+                const ink = localStorage.getItem('qaleel_c_ink');
                 if (ink === '0' || ink === '1') inkLetter = (ink === '1');
-                else { const old = localStorage.getItem('kuru_vink'); if (old) inkLetter = (old === 'full'); }
-                const rl = localStorage.getItem('kuru_rlock'); if (rl === '0' || rl === '1') rootLock = (rl === '1');
-                const sf = localStorage.getItem('kuru_shd1');  if (sf === '0' || sf === '1') shdFirst = (sf === '1');
-                const o = JSON.parse(localStorage.getItem('kuru_von'));
+                else { const old = localStorage.getItem('qaleel_c_vink'); if (old) inkLetter = (old === 'full'); }
+                const rl = localStorage.getItem('qaleel_c_rlock'); if (rl === '0' || rl === '1') rootLock = (rl === '1');
+                const sf = localStorage.getItem('qaleel_c_shd1');  if (sf === '0' || sf === '1') shdFirst = (sf === '1');
+                const o = JSON.parse(localStorage.getItem('qaleel_c_von'));
                 if (o && typeof o === 'object') vowelOn = { ...VOWEL_ON_DEFAULT, ...o };
             } catch (e) {}
         }
         function saveColorPrefs() {
             try {
-                localStorage.setItem('kuru_cmode', colorMode);
-                localStorage.setItem('kuru_ink',   inkLetter ? '1' : '0');
-                localStorage.setItem('kuru_rlock', rootLock  ? '1' : '0');
-                localStorage.setItem('kuru_shd1',  shdFirst  ? '1' : '0');
-                localStorage.setItem('kuru_von',   JSON.stringify(vowelOn));
+                localStorage.setItem('qaleel_c_cmode', colorMode);
+                localStorage.setItem('qaleel_c_ink',   inkLetter ? '1' : '0');
+                localStorage.setItem('qaleel_c_rlock', rootLock  ? '1' : '0');
+                localStorage.setItem('qaleel_c_shd1',  shdFirst  ? '1' : '0');
+                localStorage.setItem('qaleel_c_von',   JSON.stringify(vowelOn));
             } catch (e) {}
         }
 
@@ -2883,14 +2885,14 @@ function setMatchLevel(v){
   matchLevel=v; _tokCache.clear();
   if(typeof _scanCache!=='undefined') _scanCache.clear();
   if(typeof _tokHtml!=='undefined') _tokHtml.clear();
-  try{ localStorage.setItem('kuru_matchlevel',v); }catch(e){}
+  try{ localStorage.setItem('qaleel_c_matchlevel',v); }catch(e){}
   if(typeof refreshPanel==='function') refreshPanel();
   if(typeof renderCmdBar==='function') renderCmdBar();
   const go=()=>renderSentenceTab();
   (window.requestAnimationFrame?requestAnimationFrame(go):setTimeout(go,0));
 }
 function loadMatchLevel(){
-  try{ const v=localStorage.getItem('kuru_matchlevel'); if(MATCH_LEVELS[v]) matchLevel=v; }catch(e){}
+  try{ const v=localStorage.getItem('qaleel_c_matchlevel'); if(MATCH_LEVELS[v]) matchLevel=v; }catch(e){}
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -2993,9 +2995,9 @@ function applyFonts(){
   document.documentElement.style.setProperty('--ui-font', TH_FONTS[thFont].css+",system-ui,-apple-system,sans-serif");
   document.documentElement.style.setProperty('--ar-scale', arScale);
 }
-function saveFonts(){ try{ localStorage.setItem('kuru_fonts',JSON.stringify({arFont,thFont,arScale})); }catch(e){} }
+function saveFonts(){ try{ localStorage.setItem('qaleel_c_fonts',JSON.stringify({arFont,thFont,arScale})); }catch(e){} }
 function loadFonts(){
-  try{ const f=JSON.parse(localStorage.getItem('kuru_fonts'))||{};
+  try{ const f=JSON.parse(localStorage.getItem('qaleel_c_fonts'))||{};
     if(AR_FONTS[f.arFont]) arFont=f.arFont;
     if(TH_FONTS[f.thFont]) thFont=f.thFont;
     if(f.arScale) arScale=f.arScale;
@@ -3538,27 +3540,27 @@ let viewMonths=new Set([1]);          // เดือนที่ตาราง
 
 function saveSel(){
   try{
-    localStorage.setItem('kuru_selected',JSON.stringify([...selectedSet]));
-    localStorage.setItem('kuru_missed',  JSON.stringify([...missedSet]));
-    localStorage.setItem('kuru_mastered',JSON.stringify([...masteredSet]));
-    localStorage.setItem('kuru_star',   JSON.stringify([...starSet]));
-    localStorage.setItem('kuru_viewmonths',JSON.stringify([...viewMonths]));
+    localStorage.setItem('qaleel_c_selected',JSON.stringify([...selectedSet]));
+    localStorage.setItem('qaleel_c_missed',  JSON.stringify([...missedSet]));
+    localStorage.setItem('qaleel_c_mastered',JSON.stringify([...masteredSet]));
+    localStorage.setItem('qaleel_c_star',   JSON.stringify([...starSet]));
+    localStorage.setItem('qaleel_c_viewmonths',JSON.stringify([...viewMonths]));
   }catch(e){}
 }
 function loadSel(){
   let had=false;
   try{
-    const s=JSON.parse(localStorage.getItem('kuru_selected'));
+    const s=JSON.parse(localStorage.getItem('qaleel_c_selected'));
     if(Array.isArray(s)){ selectedSet=new Set(s.filter(i=>i>=0&&i<vocabularyDatabase.length)); had=true; }
-    const m=JSON.parse(localStorage.getItem('kuru_missed'));
+    const m=JSON.parse(localStorage.getItem('qaleel_c_missed'));
     if(Array.isArray(m)) missedSet=new Set(m.filter(i=>i>=0&&i<vocabularyDatabase.length));
-    const k=JSON.parse(localStorage.getItem('kuru_mastered'));
+    const k=JSON.parse(localStorage.getItem('qaleel_c_mastered'));
     if(Array.isArray(k)) masteredSet=new Set(k.filter(i=>i>=0&&i<vocabularyDatabase.length));
-    const st=JSON.parse(localStorage.getItem('kuru_star'));
+    const st=JSON.parse(localStorage.getItem('qaleel_c_star'));
     if(Array.isArray(st)) starSet=new Set(st.filter(i=>i>=0&&i<vocabularyDatabase.length));
-    const vm=JSON.parse(localStorage.getItem('kuru_viewmonths'));
+    const vm=JSON.parse(localStorage.getItem('qaleel_c_viewmonths'));
     if(Array.isArray(vm)&&vm.length) viewMonths=new Set(vm.filter(x=>x>=1&&x<=MONTH_COUNT));
-    else { const old=parseInt(localStorage.getItem('kuru_month'),10);
+    else { const old=parseInt(localStorage.getItem('qaleel_c_month'),10);
            if(old>=1&&old<=MONTH_COUNT) viewMonths=new Set([old]); }
   }catch(e){}
   if(!had) selectedSet=new Set(monthIndices(1));
@@ -3677,8 +3679,8 @@ const COL_DOT={past:'var(--coral)',present:'var(--mint)',masdar:'var(--amber)'};
 const COL_DESC={th:'ความหมายภาษาไทย — ปิดได้ หมายเลขคำ ดาว และระดับความถนัดยังอยู่ที่เดิม',
   past:'กริยาอดีต — รูปรากศัพท์',present:'กริยาปัจจุบัน — รูปที่ผันบ่อยที่สุด',
   masdar:'อาการนาม — รูปคำนามของกริยา',audio:'ปุ่มลำโพงอ่านออกเสียงทั้ง 3 รูป'};
-function saveCols(){ try{ localStorage.setItem('kuru_cols',JSON.stringify({c:[...arCols],k:compactTable})); }catch(e){} }
-function loadCols(){ try{ const o=JSON.parse(localStorage.getItem('kuru_cols'));
+function saveCols(){ try{ localStorage.setItem('qaleel_c_cols',JSON.stringify({c:[...arCols],k:compactTable})); }catch(e){} }
+function loadCols(){ try{ const o=JSON.parse(localStorage.getItem('qaleel_c_cols'));
   if(o&&Array.isArray(o.c)&&o.c.length) arCols=new Set(o.c.filter(c=>ALL_COLS.indexOf(c)>=0));
   if(o) compactTable=!!o.k; }catch(e){} }
 function toggleArCol(c){
@@ -3755,8 +3757,8 @@ function maskPreset(k){
   _rowMaskCache.clear(); saveMask(); populateTable(); refreshPanel(); renderCmdBar();
 }
 const maskCount=()=>maskCols.size+maskCounts.size;
-function saveMask(){ try{ localStorage.setItem('kuru_mask',JSON.stringify({c:[...maskCols],n:[...maskCounts]})); }catch(e){} }
-function loadMask(){ try{ const o=JSON.parse(localStorage.getItem('kuru_mask'));
+function saveMask(){ try{ localStorage.setItem('qaleel_c_mask',JSON.stringify({c:[...maskCols],n:[...maskCounts]})); }catch(e){} }
+function loadMask(){ try{ const o=JSON.parse(localStorage.getItem('qaleel_c_mask'));
   if(o){ if(Array.isArray(o.c)) maskCols=new Set(o.c);
          if(Array.isArray(o.n)) maskCounts=new Set(o.n); } }catch(e){} }
 
@@ -3951,40 +3953,40 @@ const HL_STYLES={
         d:'อ่านเป็นข้อความล้วน — ยังแตะคำเพื่อดูข้อมูลได้เหมือนเดิม'},
 };
 function setHlStyle(v){ hlStyle=v; _tokHtml.clear();
-  try{ localStorage.setItem('kuru_hl',v); }catch(e){}
+  try{ localStorage.setItem('qaleel_c_hl',v); }catch(e){}
   refreshPanel(); soon(renderSentenceTab); }
-function loadHlStyle(){ try{ const v=localStorage.getItem('kuru_hl'); if(HL_STYLES[v]) hlStyle=v; }catch(e){} }
+function loadHlStyle(){ try{ const v=localStorage.getItem('qaleel_c_hl'); if(HL_STYLES[v]) hlStyle=v; }catch(e){} }
 const _tokHtml=new Map();
 const SEED_VER=2;
 const _scanCache=new Map();
 
 function loadSentences(){
-  const off=_ssGet('kuru_seed_off')==='1';
-  const raw=_ssGet('kuru_sentences');
+  const off=_ssGet('qaleel_c_seed_off')==='1';
+  const raw=_ssGet('qaleel_c_sentences');
   if(raw==null){
     sentences = off? [] : HADITH_SEED.map((s,i)=>({id:'seed'+i,...s,seed:true}));
-    _ssSet('kuru_seed_ver',String(SEED_VER)); saveSentences(); return;
+    _ssSet('qaleel_c_seed_ver',String(SEED_VER)); saveSentences(); return;
   }
   try{ sentences=JSON.parse(raw)||[]; }catch(e){ sentences=[]; }
-  const ver=parseInt(_ssGet('kuru_seed_ver')||'1',10);
+  const ver=parseInt(_ssGet('qaleel_c_seed_ver')||'1',10);
   if(ver<SEED_VER && !off){
     const have=new Set(sentences.map(s=>s.id));
     HADITH_SEED.forEach((s,i)=>{ const id='seed'+i; if(!have.has(id)) sentences.push({id,...s,seed:true}); });
-    _ssSet('kuru_seed_ver',String(SEED_VER)); saveSentences();
+    _ssSet('qaleel_c_seed_ver',String(SEED_VER)); saveSentences();
   }
 }
-function saveSentences(){ _ssSet('kuru_sentences',JSON.stringify(sentences)); }
+function saveSentences(){ _ssSet('qaleel_c_sentences',JSON.stringify(sentences)); }
 function removeSeeds(){
   const n=sentences.filter(s=>s.seed).length;
   if(!n){ toast('ไม่มีประโยคชุดระบบอยู่แล้ว'); return; }
   if(!confirm(`ลบประโยคชุดระบบ ${n} ประโยค? (ประโยคที่คุณแต่งเองจะยังอยู่)`)) return;
   sentences=sentences.filter(s=>!s.seed);
-  _ssSet('kuru_seed_off','1'); saveSentences(); renderSentenceTab(); toast(`ลบแล้ว ${n} ประโยค`);
+  _ssSet('qaleel_c_seed_off','1'); saveSentences(); renderSentenceTab(); toast(`ลบแล้ว ${n} ประโยค`);
 }
 function restoreSeeds(){
   const have=new Set(sentences.map(s=>s.id)); let n=0;
   HADITH_SEED.forEach((s,i)=>{ const id='seed'+i; if(!have.has(id)){ sentences.push({id,...s,seed:true}); n++; } });
-  _ssSet('kuru_seed_off','0'); _ssSet('kuru_seed_ver',String(SEED_VER));
+  _ssSet('qaleel_c_seed_off','0'); _ssSet('qaleel_c_seed_ver',String(SEED_VER));
   saveSentences(); renderSentenceTab();
   toast(n? `นำกลับมา ${n} ประโยค` : 'ประโยคชุดระบบครบอยู่แล้ว');
 }
@@ -4408,7 +4410,7 @@ function focusWord(i){
 }
 
 /* ═══════════════ SRS ═══════════════ */
-const SRS_KEY='kuru_srs', SRS_MAX_BOX=5, SRS_DAYS=[0,1,3,7,16,35], DAY_MS=86400000;
+const SRS_KEY='qaleel_srs', SRS_MAX_BOX=5, SRS_DAYS=[0,1,3,7,16,35], DAY_MS=86400000;
 let srsData={};
 function loadSrs(){ try{ const s=JSON.parse(localStorage.getItem(SRS_KEY)); if(s&&typeof s==='object') srsData=s; }catch(e){} }
 function saveSrs(){ try{ localStorage.setItem(SRS_KEY,JSON.stringify(srsData)); }catch(e){} }
@@ -4589,7 +4591,7 @@ function fcToggleMonth(m){
 let examList=[], examIdx=0, poolMax=0, currentActiveItem=null, examCardFlipped=false;
 let examAutoSpeak=true;
 function setExamAutoSpeak(v){ examAutoSpeak=!!v;
-  try{ localStorage.setItem('kuru_autospeak',v?'1':'0'); }catch(e){}
+  try{ localStorage.setItem('qaleel_c_autospeak',v?'1':'0'); }catch(e){}
   paintExamSpk(); refreshPanel(); renderCmdBar();
   toast(v?'จะอ่านเฉลยให้ฟังอัตโนมัติ':'ปิดการอ่านอัตโนมัติแล้ว'); }
 function paintExamSpk(){
@@ -4598,7 +4600,7 @@ function paintExamSpk(){
   b.innerHTML=`<i data-lucide="${examAutoSpeak?'volume-2':'volume-x'}"></i>`;
   icons();
 }
-function loadExamAutoSpeak(){ try{ const v=localStorage.getItem('kuru_autospeak'); if(v!=null) examAutoSpeak=v==='1'; }catch(e){} }
+function loadExamAutoSpeak(){ try{ const v=localStorage.getItem('qaleel_c_autospeak'); if(v!=null) examAutoSpeak=v==='1'; }catch(e){} }
 let passedArray=[], failedArray=[], sessionGrades=[], currentClueMode='th';
 
 function startExam(mode='selected'){

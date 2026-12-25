@@ -2,6 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
+<script>/* Qaleel เก็บข้อมูลของตัวเอง: คัดลอกความคืบหน้าเดิมมาครั้งเดียว */
+try{if(!localStorage.getItem('qaleel_moved')){Object.keys(localStorage).forEach(k=>{const m=k.match(/^(hafiza|kuru)_(.+)$/);if(!m)return;const n=m[2]==='srs'?'qaleel_srs':(m[1]==='kuru'?'qaleel_c_':'qaleel_')+m[2];if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k))});localStorage.setItem('qaleel_moved','1')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Qaleel</title>
 <link rel="manifest" href="manifest.json">
@@ -414,12 +416,12 @@ const KEEP=/(ฟัตหะฮ์ |กัสเราะฮ์ |ฎ็อม�
 const T=s=>esc(s).replace(KEEP,'<span class="nw">$1</span>');
 const IC={bk:'<path d="M15 5l-7 7 7 7"/>',fw:'<path d="M9 5l7 7-7 7"/>',book:'<path d="M12 7c-2-1.6-4.6-2-8-2v13c3.400 0 6 .4 8 2 2-1.600 4.600-2 8-2V5c-3.400 0-6 .4-8 2zM12 7v13"/>',key:'<path d="M4 6h16M4 12h9M4 18h6"/><circle cx="18" cy="16" r="3"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',map:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',talk:'<path d="M20 12a7 7 0 0 1-7 7H5l1.6-3A7 7 0 1 1 20 12z"/>',vol:'<path d="M5 10v4h3l4 4V6l-4 4H5zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',chk:'<path d="m5 12 5 5 9-10"/>'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
-/* ── เก็บข้อมูล (kuru_srs ใช้ร่วมกับแอปรุ่นเดิม ประวัติจึงไม่หาย) ── */
+/* ── เก็บข้อมูล (qaleel_srs ใช้ร่วมกับแอปรุ่นเดิม ประวัติจึงไม่หาย) ── */
 const mem={},get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?(mem[k]??d):JSON.parse(v)}catch(e){return mem[k]??d}},put=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const DEF={v:1,plan:{target:500,days:100,per:5,wd:[1,1,1,1,1,1,1],set:0,end:'',at:'',tm:'05:30'},prio:[],log:{},pass:{},o:{read:1,gloss:1,theme:'',size:1,auto:1}};
-let S=get('hafiza_v1',null);S=S&&S.plan?{...DEF,...S,plan:{...DEF.plan,...S.plan},o:{...DEF.o,...S.o}}:JSON.parse(JSON.stringify(DEF));
-let R=get('kuru_srs',{});if(!R||typeof R!=='object')R={};
-const save=()=>{const{_all,...x}=S;put('hafiza_v1',x)},saveR=()=>put('kuru_srs',R);
+let S=get('qaleel_v1',null);S=S&&S.plan?{...DEF,...S,plan:{...DEF.plan,...S.plan},o:{...DEF.o,...S.o}}:JSON.parse(JSON.stringify(DEF));
+let R=get('qaleel_srs',{});if(!R||typeof R!=='object')R={};
+const save=()=>{const{_all,...x}=S;put('qaleel_v1',x)},saveR=()=>put('qaleel_srs',R);
 const GAP=[0,1,3,7,16,35];
 const seen=i=>!!(R[i]&&R[i].reps),box=i=>seen(i)?(R[i].box||0):-1,lv=i=>{const b=box(i);return b<0?'':b<=1?'l':b<=3?'k':'m'};
 function grade(i,ok){gradeX(['v',i],ok?2:0)}
@@ -518,7 +520,7 @@ let _lp;const lkPairs=()=>{if(_lp)return _lp;_lp=[[],[],[],[],[],[]];for(let i=0
 /* ── คำนาม: ระบบจำของตัวเอง ทวนตามรอบเดียวกับกริยา ── */
 const NX=new Map();NL.forEach((x,i)=>{for(const k of [x.k,...(x.o||[])])NX.set(k,i);if(!AT.has(x.a)&&(x.a in NA||x.u))AT.set(x.a,['n',x.a in NA||!/\.\./.test(x.a)?x.a:x.k])});for(const t in NA)if(!AT.has(t))AT.set(t,['n',t]);
 const kc=i=>({h:'kh',v:'kv'})[D.KD[i]]||'kn',isH=i=>!!NL[i].z,sk0=s=>bare(s).replace(/[ـ. ]/g,''),TW=NL.map((x,i)=>x.z?NL.map((_,j)=>j).filter(j=>j!==i&&NL[j].z&&sk0(NL[j].a)===sk0(x.a)):[]);
-let NRR=get('hafiza_n',{});if(!NRR||typeof NRR!=='object')NRR={};
+let NRR=get('qaleel_n',{});if(!NRR||typeof NRR!=='object')NRR={};
 /* การ์ดที่เคยแยก (เช่น طفل กับ أطفال) รวมเป็นใบเดียว: ใช้ความจำที่แม่นน้อยกว่าเพื่อไม่ให้ข้ามการทวน */
 const nmerge=()=>NL.forEach(x=>(x.o||[]).forEach(o=>{const a=NRR[o];if(!a||!a.reps||a.mv)return;const b=NRR[x.k];if(!b||!b.reps)NRR[x.k]={...a};a.mv=1}));nmerge();
 const ns=i=>NRR[NL[i].k],nseen=i=>!!(ns(i)&&ns(i).reps),nAll=[...NL.keys()],nGot=()=>nAll.filter(nseen).length,nDue=()=>nAll.filter(i=>nseen(i)&&ns(i).due<=eod()).sort((a,b)=>ns(a).due-ns(b).due),nDry=()=>nAll.filter(i=>nseen(i)&&ns(i).due<day0(-3).getTime()).length;
@@ -612,7 +614,7 @@ function regrade(r,g){ // 0 ลืม · 1 เกือบได้ · 2 จำ�
  else if(g===1){r.due=day0(Math.max(1,Math.round(gapOf(b,r.far,r)/2))).getTime()}
  else{r.box=Math.max(0,b-3);r.far=0;r.lapses=(r.lapses||0)+1;r.due=day0(1).getTime()}
  r.reps=(r.reps||0)+1;r.last=now();return r}
-function gradeX(x,g,fm='mc'){const r0=recOf(x);if(r0&&r0.reps&&(r0.due||0)<=eod())noteFx(r0,g);if(x[0]==='v'){R[x[1]]=regrade(R[x[1]]||{box:0,reps:0,lapses:0},g);R[x[1]].lf=fm;saveR()}else{NRR[NL[x[1]].k]=regrade(ns(x[1])||{box:0,reps:0,lapses:0},g);ns(x[1]).lf=fm;put('hafiza_n',NRR)}}
+function gradeX(x,g,fm='mc'){const r0=recOf(x);if(r0&&r0.reps&&(r0.due||0)<=eod())noteFx(r0,g);if(x[0]==='v'){R[x[1]]=regrade(R[x[1]]||{box:0,reps:0,lapses:0},g);R[x[1]].lf=fm;saveR()}else{NRR[NL[x[1]].k]=regrade(ns(x[1])||{box:0,reps:0,lapses:0},g);ns(x[1]).lf=fm;put('qaleel_n',NRR)}}
 const tally=g=>{const L=lg();g?L.k=(L.k||0)+1:L.w=(L.w||0)+1};
 const keepRate=()=>{let k=0,w=0;for(let d=0;d<30;d++){const g=S.log[ymd(day0(-d))];if(g){k+=g.k||0;w+=g.w||0}}return k+w>=10?Math.round(k/(k+w)*100):null};
 let mf='',mall=0,C=null;
@@ -1179,7 +1181,7 @@ function settings(){const o=S.o,sg=(k,a)=>`<div class="seg">${a.map(([v,t])=>`<b
  <h3>ล้างข้อมูล</h3><p class="sm mut">ลบความคืบหน้าและการตั้งค่าทั้งหมดในเครื่องนี้ กู้คืนไม่ได้</p><button class="btn" data-wipe style="background:var(--roset);color:var(--rose)">ล้างข้อมูลทั้งหมด</button>
  <a class="btn" href="classic.html" style="text-decoration:none">เปิดเครื่องมือรุ่นเดิม (ตาราง ลงสีสระ ห้องสอบ)</a>
  <p class="sm mut">อายะฮ์: ตัวบทอุษมานีย์ หะฟศ์ และความหมายไทยฉบับศูนย์กษัตริย์ฟะฮัด ประโยคชีวิตประจำวันแต่งขึ้นเพื่อการเรียน ควรให้ครูช่วยตรวจ ดุอาอ์และคำแปลมาจากแอป Loving Allah เสียงอ่านเป็นเสียงสังเคราะห์ (Piper: kareem) สร้างจากสระในคำ</p>`,'ตั้งค่า')}
-document.addEventListener('click',e=>{if(!e.target.closest('[data-wipe]')||!confirm('ล้างความคืบหน้าและการตั้งค่าทั้งหมด? กู้คืนไม่ได้'))return;['hafiza_v1','kuru_srs','hafiza_n','hafiza_ses'].forEach(k=>localStorage.removeItem(k));location.reload()});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-wipe]')||!confirm('ล้างความคืบหน้าและการตั้งค่าทั้งหมด? กู้คืนไม่ได้'))return;['qaleel_v1','qaleel_srs','qaleel_n','qaleel_ses'].forEach(k=>localStorage.removeItem(k));location.reload()});
 /* ── บทเรียน ── */
 let X=null;
 /* เจอคำนี้ที่ไหนบ้าง: ดุอาอ์หรืออายะฮ์จริง แล้วตามด้วยสถานการณ์ในชีวิต */
@@ -1241,7 +1243,7 @@ const unpk=()=>{PKK=null;const e=$('.les.pk');if(e)e.remove()};
 function bkBtn(){const L=$('#ls>.les:not(.pk):not(.gl)');if(!L||L.querySelector('.bk')||!(X||Z||C)||!pkL().length)return;const h=`<button class="btn bk" data-a="peek" aria-label="ย้อนดูคำก่อนหน้า">${ic('bk')}</button>`,b=L.querySelector(':scope>.btn.p.big')||L.querySelector(':scope>div:not(.fb) .btn.p.big');
  if(b){const d=document.createElement('div');d.className='fr';b.before(d);d.innerHTML=h;d.append(b)}else L.insertAdjacentHTML('beforeend',`<div class="bkr"><button class="btn t bk2" data-a="peek">${ic('bk')}ย้อนดูคำก่อนหน้า</button></div>`)}
 /* ── หยุดกลางคัน: จำข้อที่ค้างไว้ทุกครั้งที่เปลี่ยนข้อ ── */
-let CHQ=null;const SK='hafiza_ses';
+let CHQ=null;const SK='qaleel_ses';
 function ses(adv=0){const c=X||Z||C;if(!c||!c.q)return;const p=c.p+adv,b={d:today(),n:ALLW,p,q:c.q,ch:X?CHQ:null,g:G0,pv:PVV};
  if(X)Object.assign(b,{t:'x',mode:X.mode,k:X.k,nw:X.nw,ok:X.ok,all:X.all,bad:[...X.bad],done:[...X.done],n0:X.n0,w0:X.w0});else if(Z)Object.assign(b,{t:'z',nw:Z.nw,ok:Z.ok,all:Z.all,bad:[...Z.bad],n0:Z.n0,w0:Z.w0});else Object.assign(b,{t:'c',r:C.r});put(SK,b)}
 const noSes=()=>{try{localStorage.removeItem(SK)}catch(e){}};
@@ -1253,7 +1255,7 @@ function resume(){const b=sesGet();if(!b)return false;close();G0=b.g;PVV=b.pv||[
 new MutationObserver(()=>{if((X&&X.q[X.p]||Z&&Z.q[Z.p]||C&&C.q[C.p])&&!$('.les.pk')){if(!X||!X.ansd)if(!Z||!Z.dn)ses();bkBtn()}}).observe($('#ls'),{childList:true});
 function home(){PKK=null;RD=null;RDV=[];PVV=[];CHQ=null;X=null;Z=null;CH=null;G0=null;C=null;turn++;au.pause();$('#ls').innerHTML='';document.body.style.overflow='';draw()}
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
-function ics(){const[h,m]=P.tm.split(':'),d=ymd(day0(1)).replace(/-/g,''),by=['SU','MO','TU','WE','TH','FR','SA'].filter((_,k)=>P.wd[k]).join(',');const f=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Qaleel//TH','BEGIN:VEVENT','UID:hafiza-daily@loamlog','DTSTAMP:'+d+'T000000Z',`DTSTART:${d}T${h}${m}00`,'DURATION:PT10M','RRULE:FREQ=WEEKLY;BYDAY='+by,'SUMMARY:Qaleel เปิดแอป ทำแค่คำเดียวก็ได้',...(/github\.io$/.test(location.hostname)?['URL:'+location.href.split('#')[0]]:[]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Qaleel','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([f],{type:'text/calendar'}));a.download='hafiza.ics';a.click()}
+function ics(){const[h,m]=P.tm.split(':'),d=ymd(day0(1)).replace(/-/g,''),by=['SU','MO','TU','WE','TH','FR','SA'].filter((_,k)=>P.wd[k]).join(',');const f=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Qaleel//TH','BEGIN:VEVENT','UID:hafiza-daily@loamlog','DTSTAMP:'+d+'T000000Z',`DTSTART:${d}T${h}${m}00`,'DURATION:PT10M','RRULE:FREQ=WEEKLY;BYDAY='+by,'SUMMARY:Qaleel เปิดแอป ทำแค่คำเดียวก็ได้',...(/github\.io$/.test(location.hostname)?['URL:'+location.href.split('#')[0]]:[]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Qaleel','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([f],{type:'text/calendar'}));a.download='qaleel.ics';a.click()}
 const A={cshow(){cstep(1)},crec(){cstart(cpick())},cforgot(){cstart(shuf(mine().filter(x=>stOf(recOf(x))==='f')).slice(0,10))},mall(){mall=1;draw()},rcshow(){rcstep(X.q[X.p][1],X.bar,1)},my(){tab='me';mf='';draw(1)},nnext,nshow(){Z.sh=1;nstep()},ngo(){nstart(nNew(-1,5,false),nDue().filter(i=>!isH(i)).slice(0,15))},hgo(){nstart(nNew(-1,5,true),nDue().filter(isH).slice(0,15))},nmore(){nstart(nNew(),[])},peek(){peek()},rq(){home()},rshow(){RD.sh=1;rstep()},rforg(){RD.pk=1;rstep()},rnext(){rnext()},pkb(){peek(-1)},pkf(){peek(1)},pkx(){unpk()},anew(){noSes();draw()},lgd(){let d=$('#tip');if(!d){d=document.createElement('div');d.id='tip';document.body.append(d)}d.innerHTML='<div class="tph"><b>สีของคำ</b></div>'+LGD();setTimeout(()=>d.classList.add('on'))},wback(){if(trail.length){const p=trail.pop(),t=trail;close();openW(p);trail=t;const h=$('.pg .hd');if(t.length&&h&&!h.querySelector('[data-a=wback]'))h.firstElementChild.outerHTML='<button class="btn t" style="padding:0" data-a="wback">ย้อนกลับ</button>'}else close()},feed,gnext,gback(){Y.p--;gstep()},gsum(){rs=!rs;draw()},go(){goDay()},mini(){const d=due();d.length?start([],d.slice(0,5)):start(pickNew(1),[])},more(){start(pickNew(3),[])},
  set:settings,x:close,next,home,quit(){home()},all(){S._all=1;draw()},fine(){fine=!fine;P=null;draw()},oall(){open=SC.every((_,k)=>open.has(k))?new Set():new Set(SC.keys());draw()},hide(){sv.hide=sv.hide?0:1;draw()},
  saveplan(){const Lx=order().slice(0,P.target).filter(i=>!seen(i)),wd=S.plan.wd;S.plan.wd=P.wd;P.per=perFor(Lx.length||1,P.days);S.plan=P;P=null;S.plan.set=1;const e=lastNew(schedule());S.plan.end=e?ymd(e):'';delete S._all;save();draw(1);toast('บันทึกแผนแล้ว ตารางอัปเดตให้แล้ว');tab='day';draw(1)},
@@ -1261,7 +1263,7 @@ const A={cshow(){cstep(1)},crec(){cstart(cpick())},cforgot(){cstart(shuf(mine().
  copy(){const b=$('#bk');navigator.clipboard?.writeText(b.value).then(()=>toast('คัดลอกแล้ว')).catch(()=>{b.select();toast('กดค้างเพื่อคัดลอก')})},
  imp(){try{const j=JSON.parse($('#bk').value);if(!j.hafiza||!j.R||!j.S||!j.S.plan)throw 0;const r={};for(const k in j.R){const n=+k,x=j.R[k];if(n>=0&&n<N&&x)r[n]={box:Math.max(0,Math.min(5,+x.box||0)),due:+x.due||0,reps:+x.reps||0,lapses:+x.lapses||0,far:Math.min(2,+x.far||0),fg:x.fg?1:0,lf:x.lf==='rc'?'rc':'mc',last:+x.last||0}}
   const p=j.S.plan,lg={};for(const k in j.S.log||{})if(/^\d{4}-\d\d-\d\d$/.test(k))lg[k]={n:+j.S.log[k].n||0,r:+j.S.log[k].r||0,m:+j.S.log[k].m||0,k:+j.S.log[k].k||0,w:+j.S.log[k].w||0};const ps={};for(const k in j.S.pass||{})if(+k>=0&&+k<50)ps[+k]={s:+j.S.pass[k].s||0};
-  if(j.NR&&typeof j.NR==='object'){NRR={};for(const k in j.NR)if(NX.has(k)){const x=j.NR[k]||{};NRR[k]={box:Math.max(0,Math.min(5,+x.box||0)),due:+x.due||0,reps:+x.reps||0,lapses:+x.lapses||0,far:Math.min(2,+x.far||0),fg:x.fg?1:0,lf:x.lf==='rc'?'rc':'mc',last:+x.last||0}}nmerge();put('hafiza_n',NRR)}
+  if(j.NR&&typeof j.NR==='object'){NRR={};for(const k in j.NR)if(NX.has(k)){const x=j.NR[k]||{};NRR[k]={box:Math.max(0,Math.min(5,+x.box||0)),due:+x.due||0,reps:+x.reps||0,lapses:+x.lapses||0,far:Math.min(2,+x.far||0),fg:x.fg?1:0,lf:x.lf==='rc'?'rc':'mc',last:+x.last||0}}nmerge();put('qaleel_n',NRR)}
   R=r;S={...DEF,prio:(j.S.prio||[]).map(Number).filter(k=>k>=0&&k<50),log:lg,pass:ps,o:{...S.o},plan:{...DEF.plan,mix:['m','d','q'].includes(p.mix)?p.mix:'m',v5:1,target:N,days:Math.min(365,Math.max(14,+p.days||30)),per:Math.max(1,+p.per||4),wd:[0,1,2,3,4,5,6].map(k=>p.wd&&!p.wd[k]?0:1),set:+p.set?1:0,end:/^\d{4}-\d\d-\d\d$/.test(p.end)?p.end:''}};P=null;save();saveR();close();draw();toast('นำเข้าข้อมูลแล้ว')}catch(e){toast('ข้อความไม่ครบ ลองคัดลอกมาใหม่ทั้งหมด')}}};
 document.addEventListener('click',e=>{const b=e.target.closest('button,a,.sheet,.th,.hit[data-word]');if(!b)return;if(b.classList.contains('sheet')){if(e.target===b)close();return}if(b.classList.contains('th')){if(b.classList.contains('hide'))b.classList.remove('hide');else b.classList.remove('cl');return}
  if(b.dataset.mo){const t=b.closest('.st').querySelector('.th'),o=t.classList.toggle('cl');b.textContent=o?'อ่านต่อ':'ย่อ';return}
