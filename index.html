@@ -379,11 +379,11 @@ const water=(y0,y1,a)=>{const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop
 const bead=(x,y,r,a=1,st=1)=>{if(r<=.2||a<=0)return;c.globalAlpha=a;c.fillStyle='#BFE6FA';c.beginPath();c.ellipse(x,y,r,r*st,0,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x-r*.3,y-r*.35*st,r*.35,0,TAU);c.fill();c.globalAlpha=1};
 const N=18,J=i=>.62+.38*Math.abs(Math.sin(i*12.9898)*43758.5453%1);
 /* หยดเล็ก ๆ กระเด็นโค้ง */
-function spray(u){if(u<=0)return;[[-74,235,4.2],[-38,300,3],[30,320,3.4],[70,225,4.6],[104,170,2.6]].forEach(([vx,vy,r])=>{const y=F-vy*u+680*u*u;if(y<F)bead(X+vx*(.3+u*1.1),y,r,1-cl((u-.3)/.2))})}
+function spray(u){if(u<=0)return;[[-74,125,3.6],[-38,155,2.6],[30,165,3],[70,120,4],[104,95,2.2]].forEach(([vx,vy,r])=>{const y=F-vy*u+680*u*u;if(y<F)bead(X+vx*(.3+u*1.1),y,r,1-cl((u-.3)/.2))})}
 /* ลำน้ำดีดกลับ แล้วปล่อยเม็ดน้ำ */
-function jet(u){const p=(u-.38)/.66;if(p<=0)return;if(p<1){const hh=96*Math.sin(Math.PI*p),w=8.5*(1-.45*Math.sin(Math.PI*p)),hr=7.5*Math.sin(Math.PI*Math.min(1,p*1.6)/2)*(p<.5?1:Math.max(0,1-(p-.5)*2));
+function jet(u){const p=(u-.38)/.66;if(p<=0)return;if(p<1){const hh=36*Math.sin(Math.PI*p),w=8.5*(1-.45*Math.sin(Math.PI*p)),hr=7.5*Math.sin(Math.PI*Math.min(1,p*1.6)/2)*(p<.5?1:Math.max(0,1-(p-.5)*2));
  c.fillStyle=water(F-hh,F+6,.95);c.beginPath();c.moveTo(X-30*(1-p*.4),F+3);c.bezierCurveTo(X-w,F,X-w*.45,F-hh*.35,X-w*.5,F-hh);c.quadraticCurveTo(X,F-hh-w*.9,X+w*.5,F-hh);c.bezierCurveTo(X+w*.45,F-hh*.35,X+w,F,X+30*(1-p*.4),F+3);c.quadraticCurveTo(X,F+9,X-30*(1-p*.4),F+3);c.fill();if(p<.5)bead(X,F-hh-1,hr*.8)}
- const q=u-.71;if(q>0){const y=F-95-150*q+620*q*q;if(y<F)bead(X,y,6,1,1+.12*Math.cos(q*30))}}
+ const q=u-.71;if(q>0){const y=F-34-70*q+620*q*q;if(y<F)bead(X,y,4,1,1+.12*Math.cos(q*30))}}
 function rings(u){for(let i=0;i<3;i++){const v=(u-[0,.22,.72][i])/1.45;if(v<=0||v>=1)continue;const rx=16+out(v)*(Math.min(165,W*.45)-i*20),a=Math.pow(1-v,1.6)*cl(v*8);
  for(const [w,o] of [[9,.07],[4.5,.14],[1.6,.55]]){c.lineWidth=w*(1-v*.6);c.strokeStyle=`rgba(190,230,250,${o*a})`;c.beginPath();c.ellipse(X,F,rx,rx*.23,0,0,TAU);c.stroke()}}}
 function draw(t){
