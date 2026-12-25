@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Qaleel</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-192.png?v=5">
+<link rel="icon" type="image/png" href="drop-192.png?v=6">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <meta name="apple-mobile-web-app-title" content="Qaleel">
 <meta name="application-name" content="Qaleel">
@@ -359,6 +359,16 @@ button.kn .ar,button.kh .ar,button.kv .ar{color:var(--pine)}.prs button .rp2{opa
 </style>
 </head>
 <body>
+<style>
+#qs{position:fixed;inset:0;z-index:999;background:#0B2447;overflow:hidden;animation:qsOut .45s ease 1.75s forwards}
+#qs .qd{position:absolute;left:calc(50% - 56px);top:calc(48% - 59px);width:112px;transform-origin:50% 75%;animation:qsDrop 1.45s .1s both}
+#qs i{position:absolute;left:calc(50% - 60px);bottom:6%;width:120px;height:34px;border:2px solid #98D3F5;border-radius:50%;opacity:0;animation:qsRing .65s ease-out 1.4s}
+#qs i+i{animation-delay:1.55s}
+@keyframes qsDrop{0%{transform:none}22%{transform:scale(1.3,1.18)}36%{transform:scale(1.42,1.5)}48%{transform:scale(1.36,1.34);animation-timing-function:cubic-bezier(.6,0,.9,.5)}92%{transform:translateY(42vh) scale(.72,1.15);opacity:1}100%{transform:translateY(46vh) scale(1.3,.15);opacity:0}}
+@keyframes qsRing{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(2.6)}}
+@keyframes qsOut{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#qs{animation-delay:.3s}#qs .qd,#qs i{animation:none}}
+</style><div id="qs" aria-hidden="true" onclick="this.remove()"><svg class="qd" viewBox="0 0 200 212"><defs><radialGradient id="qg" gradientUnits="userSpaceOnUse" cx="104" cy="150" r="128" fx="110" fy="166"><stop stop-color="#fff"/><stop offset=".34" stop-color="#E2F5FD"/><stop offset=".68" stop-color="#98D3F5"/><stop offset="1" stop-color="#3A9FDD"/></radialGradient></defs><path fill="url(#qg)" d="M100 0C102 38 125 59 149 83C171 105 183 120 183 139A83 73 0 0 1 17 139C17 120 29 105 51 83C75 59 98 38 100 0Z"/><path d="M34 110C44 92 64 78 80 54C76 78 58 90 44 110C38 118 30 118 34 110Z" fill="#fff" opacity=".9"/><path d="M48 182Q104 224 164 168" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg><i></i><i></i></div>
 <div id="app"></div>
 <nav id="nav" aria-label="เมนูหลัก"></nav>
 <div id="ov"></div><div id="ls"></div><div id="toast" role="status"></div>
