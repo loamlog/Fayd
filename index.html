@@ -355,7 +355,7 @@ button.kn .ar,button.kh .ar,button.kv .ar{color:var(--pine)}.prs button .rp2{opa
 #tip{background:var(--card);color:var(--ink);box-shadow:0 10px 40px light-dark(#12372A33,#000A)}#tip p,#tip b{color:inherit}#tip .btn{color:var(--pine)!important}
 .tpl{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:3px 0}.tpl .ar{font-size:1.5rem;line-height:1.5}.tpl p{font-size:.95rem;line-height:1.4}.tpl .btn{padding:4px 0;min-height:36px;white-space:nowrap}
 .lgd>div{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:center;padding:3px 0}.lgd .ar{font-size:1.5rem;line-height:1.5;text-align:center}.lgd p{font-size:.92rem;line-height:1.4}.lgb{float:right;font-size:.88rem!important;font-weight:400;padding:4px 0!important;min-height:0!important}.s8 .lgb{margin-left:auto;float:none}
-.hu{text-align:center}
+.hu.c{text-align:center}
 </style>
 </head>
 <body>
@@ -1053,7 +1053,7 @@ function nword(i){const n=NL[i],id='n'+i,cur=$('.pg');if(cur&&cur.dataset.i!==id
   sr=n.r?[[...W.keys()].filter(j=>rq(W[j].r)===rq(n.r)&&!/ร่วมเพศ/.test(W[j].t)),nAll.filter(j=>j!==i&&!isH(j)&&NL[j].r&&rq(NL[j].r)===rq(n.r))]:[[],[]],cat=nAll.filter(j=>j!==i&&NL[j].c===n.c),pm=n.m&&n.m!=='*'?PM[n.m].filter(j=>j!==i):[],
   po=n.po?[n.po[0],...['كَ','كِ','هُ','هَا','نَا','كُمْ','هُمْ'].map(z=>n.po[1].replace(/كَ$/,'')+z)]:null;
  const ph=n.s&&!n.z?nphr(n):'';
- const html=n.z?`<div class="hu">${n.u2?`<p>${arx(n.u2)}</p>`:''}${n.z==='0'&&n.u2?'':`<p>${arx(hrule(n))}</p>`}</div>${H('ทำอะไรกับคำถัดไป')}${hba(n)}`:`${nf3(n,1)}${n.x?`<p class="mut" style="text-align:center">${T(n.x)}</p>`:''}${ph?H('ชี้ว่า “นี่คือ”')+ph:''}`;
+ const html=n.z?`<div class="hu c">${n.u2?`<p>${arx(n.u2)}</p>`:''}${n.z==='0'&&n.u2?'':`<p>${arx(hrule(n))}</p>`}</div>${H('ทำอะไรกับคำถัดไป')}${hba(n)}`:`${nf3(n,1)}${n.x?`<p class="mut" style="text-align:center">${T(n.x)}</p>`:''}${ph?H('ชี้ว่า “นี่คือ”')+ph:''}`;
  $('#ov').innerHTML=`<div class="sheet pg ${kc(i)}" data-i="${id}"><div role="dialog" aria-label="${esc(n.t)}"><div class="hd row sp">${trail.length?'<button class="btn t" style="padding:0" data-a="wback">ย้อนกลับ</button>':'<span></span>'}<b>${T(n.t)}</b><button class="ib" data-a="x" aria-label="ปิด">${ic('x')}</button></div>
  <div class="wh"><button ${AT.has(n.a)?`data-say="${esc(n.a)}"`:''} aria-label="ฟังเสียง"><span class="ar">${n.a}</span></button><br><h1>${T(n.t)}${sb(n.a)}</h1><p>${n.z?D.KD[i]==='h'?'หัรฟ์':D.KD[i]==='v'?'กริยาที่ไม่ผันตามเวลา':'คำนาม '+({19:'บอกที่และเวลา',27:'ใช้ถาม',28:'บอกเวลาและเงื่อนไข',30:'คำชี้และคำเชื่อม',31:'สรรพนาม',32:'สรรพนามที่เกาะท้าย'}[n.c]||''):'คำนาม'}${n.g?` เพศ${n.g==='f'?'หญิง':'ชาย'}`:''}${n.r?` ราก ${rsp(n.r)}`:''}</p>${nrt(n)}</div>
  ${html}
