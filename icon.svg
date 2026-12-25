@@ -5,6 +5,6 @@
 <filter id="b" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.2"/></filter>
 <filter id="s" x="-60%" y="-200%" width="220%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
 <clipPath id="c"><path d="M100 0C102 38 125 59 149 83C171 105 183 120 183 139A83 73 0 0 1 17 139C17 120 29 105 51 83C75 59 98 38 100 0Z"/></clipPath></defs>
-<rect width="1024" height="1024" fill="#12372A"/><circle cx="512" cy="500" r="430" fill="url(#h)"/>
+<rect width="1024" height="1024" fill="#0B2447"/><circle cx="512" cy="500" r="430" fill="url(#h)"/>
 <g transform="translate(227 196) scale(2.85)">
 <ellipse cx="100" cy="224" rx="70" ry="13" fill="#000" opacity=".42" filter="url(#s)"/><ellipse cx="100" cy="222" rx="44" ry="7" fill="#000" opacity=".4" filter="url(#b)"/><ellipse cx="112" cy="224" rx="24" ry="4" fill="#8FE3FF" opacity=".45" filter="url(#s)"/><path fill="url(#g)" d="M100 0C102 38 125 59 149 83C171 105 183 120 183 139A83 73 0 0 1 17 139C17 120 29 105 51 83C75 59 98 38 100 0Z"/><g clip-path="url(#c)"><path fill="url(#t)" d="M100 0C102 38 125 59 149 83C171 105 183 120 183 139A83 73 0 0 1 17 139C17 120 29 105 51 83C75 59 98 38 100 0Z"/><path d="M48 182Q104 224 164 168" fill="none" stroke="url(#r)" stroke-width="7" stroke-linecap="round" filter="url(#b)"/><path d="M34 110C44 92 64 78 80 54C76 78 58 90 44 110C38 118 30 118 34 110Z" fill="#fff" opacity=".9" filter="url(#b)"/></g></g></svg>
