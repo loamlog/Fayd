@@ -6,29 +6,29 @@
  "scope": "./",
  "display": "standalone",
  "lang": "th",
- "background_color": "#FFFFFF",
- "theme_color": "#FFFFFF",
+ "background_color": "#FFEBDD",
+ "theme_color": "#FFEBDD",
  "icons": [
   {
-   "src": "icon-192.png?v=2",
+   "src": "icon-192.png?v=3",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icon-192.png?v=2",
+   "src": "icon-192.png?v=3",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "maskable"
   },
   {
-   "src": "icon-512.png?v=2",
+   "src": "icon-512.png?v=3",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icon-512.png?v=2",
+   "src": "icon-512.png?v=3",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
