@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fayd ท่องคำอาหรับทีละหยด</title>
+<title>Qaleel</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Fayd">
-<meta name="application-name" content="Fayd">
+<link rel="icon" type="image/png" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<meta name="apple-mobile-web-app-title" content="Qaleel">
+<meta name="application-name" content="Qaleel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="claude:search" content="Fayd เว็บแอปท่องจำกริยาอาหรับ 500 คำสำหรับคนไทยที่ไม่มีพื้นฐานภาษา วางแผนว่าจะจบในกี่วัน จัดตารางคำใหม่และตารางทวนให้เอง เรียนเป็นฉากสถานการณ์ มีประโยคชีวิตจริง อายะฮ์ หะดีษ คำตรงข้าม คำใกล้เคียง และแบบตรวจความเข้าใจ Arabic verb vocabulary app with spaced repetition, in Thai.">
-<meta name="theme-color" content="#CFE79C">
+<meta name="claude:search" content="Qaleel เว็บแอปท่องจำกริยาอาหรับ 500 คำสำหรับคนไทยที่ไม่มีพื้นฐานภาษา วางแผนว่าจะจบในกี่วัน จัดตารางคำใหม่และตารางทวนให้เอง เรียนเป็นฉากสถานการณ์ มีประโยคชีวิตจริง อายะฮ์ หะดีษ คำตรงข้าม คำใกล้เคียง และแบบตรวจความเข้าใจ Arabic verb vocabulary app with spaced repetition, in Thai.">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Mitr:wght@500;600&family=Scheherazade+New:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -463,7 +463,7 @@ let tab='day',mapV='sc',sv={hide:0},find='',open=new Set(),fine=0;
 const NAV=[['day','วันนี้','sun'],['me','คำของฉัน','chk'],['tab','คลังคำ','map'],['rule','ไวยากรณ์','key'],['plan','แผน','cal']];
 function theme(){const r=document.documentElement;S.o.theme?r.dataset.theme=S.o.theme:delete r.dataset.theme;r.style.setProperty('--as',S.o.size)}
 function draw(top){coach();theme();$('#nav').innerHTML=NAV.map(([k,t,i])=>`<button data-tab="${k}" ${tab===k||k==='tab'&&tab==='map'?'aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
- $('#app').innerHTML=`<div class="top"><span class="brand">Fayd</span><button class="ib" data-a="set" aria-label="ตั้งค่า">${ic('set')}</button></div>`+({day:vDay,me:vMe,plan:vPlan,map:vMap,tab:vTab,rule:vRule}[tab])();if(top)scrollTo(0,0);const at=$('.tabs [aria-pressed=true]');if(at){const p=at.parentNode;p.scrollLeft=at.offsetLeft-p.offsetLeft-60}}
+ $('#app').innerHTML=`<div class="top"><span class="brand">Qaleel</span><button class="ib" data-a="set" aria-label="ตั้งค่า">${ic('set')}</button></div>`+({day:vDay,me:vMe,plan:vPlan,map:vMap,tab:vTab,rule:vRule}[tab])();if(top)scrollTo(0,0);const at=$('.tabs [aria-pressed=true]');if(at){const p=at.parentNode;p.scrollLeft=at.offsetLeft-p.offsetLeft-60}}
 const dots=k=>`<div class="dots">${SC[k][3].map(i=>`<i class="${lv(i)}"></i>`).join('')}</div>`;
 const quranN=()=>Object.keys(R).reduce((a,i)=>a+(+i<N&&seen(i)&&W[i].n||0),0);
 /* ── คำที่เขียนคล้ายกัน ── */
@@ -1212,7 +1212,7 @@ function resume(){const b=sesGet();if(!b)return false;close();G0=b.g;PVV=b.pv||[
 new MutationObserver(()=>{if((X&&X.q[X.p]||Z&&Z.q[Z.p]||C&&C.q[C.p])&&!$('.les.pk')){if(!X||!X.ansd)if(!Z||!Z.dn)ses();bkBtn()}}).observe($('#ls'),{childList:true});
 function home(){PKK=null;RD=null;RDV=[];PVV=[];CHQ=null;X=null;Z=null;CH=null;G0=null;C=null;turn++;au.pause();$('#ls').innerHTML='';document.body.style.overflow='';draw()}
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
-function ics(){const[h,m]=P.tm.split(':'),d=ymd(day0(1)).replace(/-/g,''),by=['SU','MO','TU','WE','TH','FR','SA'].filter((_,k)=>P.wd[k]).join(',');const f=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Fayd//TH','BEGIN:VEVENT','UID:hafiza-daily@loamlog','DTSTAMP:'+d+'T000000Z',`DTSTART:${d}T${h}${m}00`,'DURATION:PT10M','RRULE:FREQ=WEEKLY;BYDAY='+by,'SUMMARY:Fayd เปิดแอป ทำแค่คำเดียวก็ได้',...(/github\.io$/.test(location.hostname)?['URL:'+location.href.split('#')[0]]:[]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Fayd','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([f],{type:'text/calendar'}));a.download='hafiza.ics';a.click()}
+function ics(){const[h,m]=P.tm.split(':'),d=ymd(day0(1)).replace(/-/g,''),by=['SU','MO','TU','WE','TH','FR','SA'].filter((_,k)=>P.wd[k]).join(',');const f=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Qaleel//TH','BEGIN:VEVENT','UID:hafiza-daily@loamlog','DTSTAMP:'+d+'T000000Z',`DTSTART:${d}T${h}${m}00`,'DURATION:PT10M','RRULE:FREQ=WEEKLY;BYDAY='+by,'SUMMARY:Qaleel เปิดแอป ทำแค่คำเดียวก็ได้',...(/github\.io$/.test(location.hostname)?['URL:'+location.href.split('#')[0]]:[]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Qaleel','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([f],{type:'text/calendar'}));a.download='hafiza.ics';a.click()}
 const A={cshow(){cstep(1)},crec(){cstart(cpick())},cforgot(){cstart(shuf(mine().filter(x=>stOf(recOf(x))==='f')).slice(0,10))},mall(){mall=1;draw()},rcshow(){rcstep(X.q[X.p][1],X.bar,1)},my(){tab='me';mf='';draw(1)},nnext,nshow(){Z.sh=1;nstep()},ngo(){nstart(nNew(-1,5,false),nDue().filter(i=>!isH(i)).slice(0,15))},hgo(){nstart(nNew(-1,5,true),nDue().filter(isH).slice(0,15))},nmore(){nstart(nNew(),[])},peek(){peek()},rq(){home()},rshow(){RD.sh=1;rstep()},rforg(){RD.pk=1;rstep()},rnext(){rnext()},pkb(){peek(-1)},pkf(){peek(1)},pkx(){unpk()},anew(){noSes();draw()},lgd(){let d=$('#tip');if(!d){d=document.createElement('div');d.id='tip';document.body.append(d)}d.innerHTML='<div class="tph"><b>สีของคำ</b></div>'+LGD();setTimeout(()=>d.classList.add('on'))},wback(){if(trail.length){const p=trail.pop(),t=trail;close();openW(p);trail=t;const h=$('.pg .hd');if(t.length&&h&&!h.querySelector('[data-a=wback]'))h.firstElementChild.outerHTML='<button class="btn t" style="padding:0" data-a="wback">ย้อนกลับ</button>'}else close()},feed,gnext,gback(){Y.p--;gstep()},gsum(){rs=!rs;draw()},go(){goDay()},mini(){const d=due();d.length?start([],d.slice(0,5)):start(pickNew(1),[])},more(){start(pickNew(3),[])},
  set:settings,x:close,next,home,quit(){home()},all(){S._all=1;draw()},fine(){fine=!fine;P=null;draw()},oall(){open=SC.every((_,k)=>open.has(k))?new Set():new Set(SC.keys());draw()},hide(){sv.hide=sv.hide?0:1;draw()},
  saveplan(){const Lx=order().slice(0,P.target).filter(i=>!seen(i)),wd=S.plan.wd;S.plan.wd=P.wd;P.per=perFor(Lx.length||1,P.days);S.plan=P;P=null;S.plan.set=1;const e=lastNew(schedule());S.plan.end=e?ymd(e):'';delete S._all;save();draw(1);toast('บันทึกแผนแล้ว ตารางอัปเดตให้แล้ว');tab='day';draw(1)},
