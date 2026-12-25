@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><radialGradient id="h"><stop stop-color="#7FD4F0" stop-opacity=".2"/><stop offset="1" stop-color="#7FD4F0" stop-opacity="0"/></radialGradient>
-<radialGradient id="g" gradientUnits="userSpaceOnUse" cx="104" cy="150" r="128" fx="110" fy="166"><stop stop-color="#FFFFFF"/><stop offset=".34" stop-color="#E2F5FD"/><stop offset=".68" stop-color="#98D3F5"/><stop offset="1" stop-color="#3A9FDD"/></radialGradient>
+<radialGradient id="g" gradientUnits="userSpaceOnUse" cx="104" cy="150" r="128" fx="110" fy="166"><stop stop-color="#FFFFFF"/><stop offset=".34" stop-color="#E2F5FD"/><stop offset=".68" stop-color="#A9DCF5"/><stop offset="1" stop-color="#74C2EA"/></radialGradient>
 <linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".75"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <linearGradient id="r" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <filter id="b" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.2"/></filter>
